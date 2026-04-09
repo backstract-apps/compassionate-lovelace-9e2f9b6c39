@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: compassionate-lovelace-9e2f9b6c39-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: compassionate-lovelace-9e2f9b6c39
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

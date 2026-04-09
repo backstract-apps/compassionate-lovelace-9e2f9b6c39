@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: compassionate-lovelace-9e2f9b6c39-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-49a3b7-coll-71b9d84851d94764b211d6bfa2667399/ # e.g. /infallible-naveen-... compassionate-lovelace-9e2f9b6c39/
+  scaleTargetRef:
+    name: compassionate-lovelace-9e2f9b6c39-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: compassionate-lovelace-9e2f9b6c39-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
